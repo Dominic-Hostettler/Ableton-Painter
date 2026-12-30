@@ -1,0 +1,25 @@
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.nupkg
+TestResults/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.vscode/
+.idea/
+
+# Local data and probe output
+*.local.json
+paintings.json
+docs/uia-survey.raw.jsonl
+
+# Logs
+*.log

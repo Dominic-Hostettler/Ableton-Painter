@@ -1,55 +1,124 @@
 # Ableton Painter
 
-Windows-first experiment for recoloring individual Ableton Live 12 UI elements directly in place.
+## Installation und Nutzung
 
-## Target interaction
+> **Wichtig:** Es gibt aktuell noch keine installierbare Ableton-Painter-Anwendung. Das Repository enthält bewusst zuerst die Machbarkeitsgrundlage. Installierbar ist im Moment nur die Projektgrundlage; nutzbar ist bereits die UI-Automation-Probe. Sie prüft, ob das geplante Prinzip auf echtem Ableton Live 12 überhaupt funktionieren kann.
 
-1. Hold a configurable modifier and right-click a button, control, panel, or other UI surface in Ableton Live 12.
-2. A compact color picker opens beside the pointer.
-3. Choose a color.
-4. The element is repainted immediately and the assignment is restored in later sessions.
+### Voraussetzungen
 
-This is **not** intended to become another theme builder. Editing `.ask` theme keys is only a possible fallback for elements that cleanly map to Ableton's theme schema.
+- Windows 10 oder Windows 11, x64
+- Ableton Live 12
+- PowerShell
+- Git oder GitHub CLI
 
-## Important reality check
+Für die Probe ist **kein** .NET-SDK und keine weitere Installation nötig. Das spätere Windows-Programm soll auf .NET 8 und WPF basieren.
 
-There is currently no documented Ableton API for recoloring arbitrary Live UI elements at runtime. The project must first prove what is technically possible on a real Live 12 installation:
+### 1. Repository installieren
 
-- Live 12 exposes many controls through native accessibility APIs, but coverage and stable identity still need to be measured.
-- UI Automation can identify elements and rectangles; it does not expose the theme key or paint semantics behind them.
-- Immediate per-element painting will probably require a click-through overlay layer. That can recolor surfaces visually, but it is not the same as changing Live's internal drawing code.
-- On most Windows keyboards, `Fn` never reaches the operating system. `Fn + right-click` is therefore hardware-dependent and cannot be the only supported shortcut.
+Mit GitHub CLI:
 
-The project must not use DLL injection, memory patching, or modification of the Ableton executable as its default design.
+```powershell
+gh repo clone Dominic-Hostettler/Ableton-Painter
+cd Ableton-Painter
+```
 
-## Current status
+Alternativ mit Git:
 
-Foundation and research plan only. No application implementation exists yet. The first deliverable is a UI Automation feasibility survey on a real installation of Ableton Live 12.
+```powershell
+git clone https://github.com/Dominic-Hostettler/Ableton-Painter.git
+cd Ableton-Painter
+```
 
-## First probe
+### 2. Ableton Live 12 öffnen
 
-Open Ableton Live 12, then run this in PowerShell from the repository root:
+Öffne Ableton Live 12 und lade ein kleines Set mit ein paar Spuren, Clips, Mixer-Elementen und mindestens einem Gerät.
+
+### 3. Probe starten
+
+Im Repository-Ordner in PowerShell ausführen:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Probe-AbletonUi.ps1
 ```
 
-Move the mouse over Live controls and inspect the printed automation data. For a single JSON sample:
+Bewege die Maus langsam über Bedienelemente in Ableton. Die Probe zeigt an, welches UI-Automation-Element jeweils unter dem Mauszeiger erkannt wird, zum Beispiel:
+
+- Name
+- ControlType
+- AutomationId
+- Prozess
+- Bounding Rectangle
+- übergeordnete Elemente
+
+Beenden mit `Ctrl+C`.
+
+### 4. Einzelprobe als JSON erzeugen
+
+Maus über ein Ableton-Element bewegen und dann ausführen:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Probe-AbletonUi.ps1 -Once
 ```
 
-See [docs/uia-probe.md](docs/uia-probe.md) for the exact survey procedure.
+Nur Ableton-Fenster anzeigen:
 
-## Documents
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Probe-AbletonUi.ps1 -OnlyAbleton
+```
 
-- [Research and constraints](docs/research.md)
-- [Proposed architecture](docs/architecture.md)
+### 5. Ergebnis einordnen
+
+Die genaue Auswertung steht in [docs/uia-probe.md](docs/uia-probe.md). Kurz gesagt:
+
+- **Good:** Element und sichtbare Fläche stimmen ungefähr überein.
+- **Coarse:** Das erkannte Rechteck ist zu groß oder zu klein.
+- **Container only:** Es wird nur ein Panel oder Fenster erkannt.
+- **None:** Es wird kein brauchbares Element erkannt.
+
+Erst wenn genügend Elemente als **Good** oder **Coarse** erkannt werden, lohnt sich der Bau des eigentlichen Prototyps.
+
+## Ziel des Projekts
+
+Ableton Painter soll später so funktionieren:
+
+1. Du hältst eine konfigurierbare Taste gedrückt und klickst mit der rechten Maustaste auf einen Button, ein Bedienelement oder eine UI-Fläche in Ableton Live 12.
+2. Direkt neben dem Mauszeiger öffnet sich ein kleiner Farbwähler.
+3. Du wählst eine Farbe.
+4. Genau dieses Element wird sofort visuell eingefärbt.
+5. Die Zuordnung wird gespeichert und später wiederhergestellt.
+
+Das Projekt ist **kein klassischer Theme-Builder**. Das Schreiben von `.ask`-Theme-Dateien ist nur ein möglicher Fallback für Elemente, die sich eindeutig auf Ableton-Theme-Schlüssel abbilden lassen.
+
+## Wichtige technische Grenzen
+
+Es gibt keine dokumentierte Ableton-API, mit der beliebige native UI-Elemente zur Laufzeit umgefärbt werden können. Darum muss zuerst bewiesen werden, was auf einer echten Live-12-Installation möglich ist:
+
+- Live 12 stellt viele Bedienelemente über native Accessibility-Schnittstellen bereit, aber Abdeckung und Stabilität sind noch unbekannt.
+- UI Automation kann Elemente und Rechtecke identifizieren, verrät aber nicht, mit welchem internen Theme-Schlüssel sie gezeichnet werden.
+- Sofortiges Einfärben einzelner Elemente wird vermutlich ein transparentes Overlay benötigen. Das kann Flächen visuell übermalen, ändert aber nicht Abletons internen Zeichencode.
+- Auf vielen Windows-Tastaturen erreicht `Fn` das Betriebssystem gar nicht. `Fn + Rechtsklick` ist deshalb hardwareabhängig und kann nicht der einzige Shortcut sein.
+
+DLL-Injection, Memory-Patching oder Veränderungen an der Ableton-Programmdatei sind nicht Teil des Standarddesigns.
+
+## Aktueller Projektstatus
+
+- Machbarkeitsgrundlage vorhanden
+- UI-Automation-Probe vorhanden
+- Architekturvorschlag vorhanden
+- Roadmap vorhanden
+- Noch keine installierbare Endanwendung
+- Noch kein Farbwähler
+- Noch kein Overlay-Renderer
+- Noch kein `.ask`-Export
+
+## Dokumentation
+
+- [Nächste Schritte für die nächste Session](NEXT_STEPS.md)
+- [Recherche und technische Grenzen](docs/research.md)
+- [Geplante Architektur](docs/architecture.md)
 - [Roadmap](docs/roadmap.md)
-- [UI Automation probe procedure](docs/uia-probe.md)
-- [Next session checklist](NEXT_STEPS.md)
+- [UI-Automation-Untersuchung](docs/uia-probe.md)
 
-## Platform
+## Plattform
 
-Initial target: Windows 10/11, x64, Ableton Live 12. macOS can be reconsidered after the Windows proof of concept, but it is not part of the first milestone.
+Die erste Zielplattform ist Windows 10/11 mit Ableton Live 12. macOS kann erst nach einem erfolgreichen Windows-Prototyp wieder betrachtet werden.

@@ -1,21 +1,24 @@
 # Proposed architecture
 
-Status: proposal, not implementation. Build this only after the feasibility gates in [research.md](research.md) pass.
+Status: the portable prototype in `src/AbletonPainter.Prototype` implements the first interaction loop. This document describes both that implementation and the possible production architecture.
 
 ## Platform decision
 
-Initial implementation target:
+Prototype implementation target:
 
 - Windows 10/11 x64
 - Ableton Live 12
-- .NET 8
-- WPF
+- .NET Framework 4.x
+- WinForms
+- no installer and no modern .NET SDK requirement for testers
 
-Reasons:
+Reasons for the prototype choice:
 
-- WPF is mature for custom desktop UI and transparent layered windows.
-- .NET has direct access to Windows UI Automation assemblies and Win32 interop.
-- No Electron runtime or browser shell is needed for a small always-on utility.
+- Windows already includes a usable .NET Framework runtime on typical systems.
+- A single small EXE is easier for the non-technical Ableton tester than a development setup.
+- WinForms is sufficient for the diagnostic UI, color popup, transparent overlay forms, Win32 hooks, and UIA interop.
+
+A production version can migrate to .NET 8/WPF if the prototype proves the interaction and hits WinForms limitations. Do not migrate before the Ableton feasibility gates pass.
 
 macOS is explicitly out of scope for the first proof of concept.
 
@@ -23,7 +26,7 @@ macOS is explicitly out of scope for the first proof of concept.
 
 ```text
 +---------------------+
-| Global input hook   |  passive mouse/keyboard observation
+| Global input hook   |  selective mouse chord detection
 +----------+----------+
            |
            v
@@ -71,7 +74,7 @@ Optional later branch:
 Responsibilities:
 
 - Observe the configured modifier plus right-click chord globally.
-- Never swallow or modify input. Live must receive the original click exactly as if Ableton Painter were not running.
+- Consume only the configured painting chord so Ableton does not also open its normal context menu; leave ordinary right-clicks untouched.
 - Ignore repeated events and debounce accidental double activation.
 - Allow the chord to be changed because `Fn` is hardware-dependent.
 

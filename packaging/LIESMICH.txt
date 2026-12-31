@@ -1,0 +1,88 @@
+ABLETON PAINTER - TEST-PROTOTYP 0.1
+===================================
+
+Wichtig: Das ist ein früher Machbarkeits-Prototyp, noch kein fertiges Produkt.
+Ziel dieses Tests: prüfen, ob Ableton Live 12 genügend UI-Informationen liefert
+und ob das Overlay-Prinzip in der Praxis brauchbar ist.
+
+
+INSTALLATION
+------------
+
+1. Diesen Ordner an einen Ort entpacken, z. B. auf den Desktop oder nach Dokumente.
+2. Keine Datei in den Ableton-Ordner kopieren. Ableton selbst wird nicht verändert.
+3. Ableton Live 12 starten und ein Testset öffnen.
+4. AbletonPainter.exe doppelklicken.
+
+Windows kann warnen, weil die Datei nicht signiert ist. Wenn das Paket direkt von
+Dominic kommt, kannst du über "Weitere Informationen" -> "Trotzdem ausführen"
+starten. Sonst die Datei nicht ausführen.
+
+
+NUTZUNG
+-------
+
+1. In Ableton Live 12 die Maus über einen Button, Regler, eine Spur oder eine Fläche bewegen.
+2. Alt + Rechtsklick drücken.
+3. Neben der Maus öffnet sich ein kleiner Farbwähler.
+4. Farbe oder Hex-Wert wählen, Alpha einstellen, dann "Anwenden".
+5. Das Element wird als transparente Farbfläche übermalt.
+6. Mit "Alle entfernen" werden alle Farbpatches sofort entfernt.
+
+Falls Alt + Rechtsklick in Ableton stört, im Hauptfenster eine andere Kombination wählen:
+- Ctrl + Shift + Rechtsklick
+- Ctrl + Alt + Rechtsklick
+
+Fn + Rechtsklick ist bewusst nicht der Standard: Die Fn-Taste erreicht Windows auf
+vielen Tastaturen gar nicht und kann dann von keinem Programm erkannt werden.
+
+
+BITTE TESTEN
+------------
+
+Teste möglichst viele Bereiche:
+
+- Transportbuttons und Transportanzeige
+- Spurheader
+- Clip Slots und Clips
+- Mixer: Lautstärke, Pan, Sends, Meter
+- Browser-Einträge
+- Device-Knöpfe und -Buttons
+- Hintergrundflächen / Panels
+
+Achte besonders darauf:
+
+1. Wird das richtige Element erkannt?
+2. Passt das Rechteck ungefähr zur sichtbaren Fläche?
+3. Bleibt die Farbe beim Scrollen, Zoomen oder Fensterbewegen richtig?
+4. Stört die Farbe, weil sie Text oder Icons überdeckt?
+5. Funktioniert Ableton danach normal weiter?
+
+
+FEEDBACK SENDEN
+---------------
+
+Nach dem Test bitte an Dominic zurückschicken:
+
+1. Ein paar Screenshots von gelungenen und schlechten Beispielen
+2. Die Datei:
+
+   %LOCALAPPDATA%\AbletonPainter\ableton-painter-probe.jsonl
+
+   Du kannst sie im Ableton-Painter-Hauptfenster über "Diagnose öffnen" finden.
+3. Kurz notieren:
+   - Ableton-Version und Edition
+   - Windows-Version
+   - Bildschirmskalierung (z. B. 100 % / 125 % / 150 %)
+   - welche Bereiche gut oder schlecht funktionierten
+
+
+BEKANNTE GRENZEN
+----------------
+
+- Patches bleiben nur bis zum Beenden von Ableton Painter bestehen.
+- Es ist ein Overlay/Tint, keine echte Änderung von Abletons internem Zeichencode.
+- Große Hintergrundflächen können zu groß erkannt werden und dann zu viel überdecken.
+- Nicht jedes Ableton-Element ist zwingend per UI Automation sichtbar.
+- Live, Windows oder Antivirus können globale Maus-Hooks unterschiedlich behandeln.
+- Keine Ableton-Dateien, Themes oder Programmdateien werden verändert.

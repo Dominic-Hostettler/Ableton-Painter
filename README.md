@@ -2,80 +2,109 @@
 
 ## Installation und Nutzung
 
-> **Wichtig:** Es gibt aktuell noch keine installierbare Ableton-Painter-Anwendung. Das Repository enthält bewusst zuerst die Machbarkeitsgrundlage. Installierbar ist im Moment nur die Projektgrundlage; nutzbar ist bereits die UI-Automation-Probe. Sie prüft, ob das geplante Prinzip auf echtem Ableton Live 12 überhaupt funktionieren kann.
+> **Stand:** Es gibt jetzt einen portablen Test-Prototyp für Windows. Er ist noch kein fertiges Produkt, aber der Kernablauf ist bereits implementiert: Shortcut + Rechtsklick in Ableton, Farbwähler neben der Maus, Farb-Overlay auf dem erkannten UI-Element.
 
-### Voraussetzungen
+### Für deinen Bruder ohne GitHub
 
-- Windows 10 oder Windows 11, x64
-- Ableton Live 12
-- PowerShell
-- Git oder GitHub CLI
+Dein Bruder braucht **kein GitHub, kein Git, keine Entwicklungsumgebung und kein .NET-SDK**.
 
-Für die Probe ist **kein** .NET-SDK und keine weitere Installation nötig. Das spätere Windows-Programm soll auf .NET 8 und WPF basieren.
+1. Schicke ihm diese Datei, zum Beispiel per USB, WeTransfer, Drive oder E-Mail:
 
-### 1. Repository installieren
+   ```text
+   dist\AbletonPainter-Testpaket-v0.1.zip
+   ```
 
-Mit GitHub CLI:
+2. Er soll das ZIP auf dem Desktop oder in Dokumente entpacken.
+3. Ableton Live 12 öffnen und ein kleines Testset laden.
+4. `AbletonPainter.exe` doppelklicken.
+5. In Ableton die Maus über ein Element bewegen und **Alt + Rechtsklick** drücken.
+6. Im kleinen Farbmenü eine Farbe oder einen Hex-Wert wählen, Alpha einstellen und **Anwenden** klicken.
+7. Mit **Alle entfernen** können alle Farbpatches sofort entfernt werden.
+
+Falls Windows SmartScreen warnt: Die Datei ist nicht signiert. Wenn sie direkt von dir kommt, kann dein Bruder über **Weitere Informationen → Trotzdem ausführen** starten.
+
+Die gleiche Anleitung liegt auch als `LIESMICH.txt` im ZIP.
+
+### Feedback, das dein Bruder zurückschicken soll
+
+Nach dem Test braucht ihr:
+
+1. Screenshots von guten und schlechten Beispielen
+2. Die Diagnose-Datei:
+
+   ```text
+   %LOCALAPPDATA%\AbletonPainter\ableton-painter-probe.jsonl
+   ```
+
+   Im Hauptfenster kann er dafür **Diagnose öffnen** klicken.
+3. Ableton-Version/Edition, Windows-Version und Bildschirmskalierung
+
+## Was der Prototyp bereits kann
+
+- globaler Windows-Maus-Hook
+- wählbarer Shortcut:
+  - `Alt + Rechtsklick`
+  - `Ctrl + Shift + Rechtsklick`
+  - `Ctrl + Alt + Rechtsklick`
+- Erkennen von UI-Automation-Elementen unter dem Mauszeiger
+- kompakter Farbwähler neben der Maus
+- Hex-Farbwerte und Alpha
+- click-through-Overlay-Patches über erkannten Elementen
+- Tracking der Elementpositionen zur Laufzeit
+- Diagnose-JSONL für den Bruder-Test
+- portables ZIP ohne Installation
+
+## Was bewusst noch fehlt
+
+- keine persistente Wiederherstellung nach Neustart
+- keine echte Änderung von Abletons internem Zeichencode
+- kein `.ask`-Export
+- keine stabile Elementidentität über Live-Updates oder Sitzungen hinweg
+- keine macOS-Version
+- keine Signatur/kein Installer
+
+## Wichtige technische Grenzen
+
+Es gibt keine dokumentierte Ableton-API, mit der beliebige native UI-Elemente zur Laufzeit umgefärbt werden können. Der Prototyp nutzt deshalb einen pragmatischen Overlay-Ansatz:
+
+- UI Automation kann Elemente und Rechtecke identifizieren, verrät aber nicht den internen Theme-Schlüssel.
+- Das Overlay kann Flächen visuell tönen, ändert aber nicht Abletons eigentliche Darstellung.
+- Große Hintergrundflächen können zu viel überdecken, wenn sie als ganzes Fenster oder Panel erkannt werden.
+- Auf vielen Windows-Tastaturen erreicht `Fn` das Betriebssystem gar nicht. `Fn + Rechtsklick` ist deshalb hardwareabhängig und nicht der Standard.
+- Der Rechtsklick wird nur bei der gewählten Shortcut-Kombination für den Farbwähler konsumiert; normale Rechtsklicks bleiben unverändert.
+
+DLL-Injection, Memory-Patching oder Veränderungen an der Ableton-Programmdatei sind nicht Teil des Designs.
+
+## Paket selbst bauen
+
+Auf Windows im Repository-Ordner:
 
 ```powershell
-gh repo clone Dominic-Hostettler/Ableton-Painter
-cd Ableton-Painter
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Build-Package.ps1
 ```
 
-Alternativ mit Git:
+Das Skript kompiliert `src\AbletonPainter.Prototype\Program.cs` mit dem auf Windows vorhandenen .NET-Framework-Compiler und erzeugt:
 
-```powershell
-git clone https://github.com/Dominic-Hostettler/Ableton-Painter.git
-cd Ableton-Painter
+```text
+build\prototype\AbletonPainter.exe
+dist\AbletonPainter-Testpaket-v0.1.zip
 ```
 
-### 2. Ableton Live 12 öffnen
+## Zusätzliche UI-Automation-Probe
 
-Öffne Ableton Live 12 und lade ein kleines Set mit ein paar Spuren, Clips, Mixer-Elementen und mindestens einem Gerät.
-
-### 3. Probe starten
-
-Im Repository-Ordner in PowerShell ausführen:
+Der Prototyp schreibt beim Klick bereits Diagnosedaten. Für eine unabhängige, kontinuierliche Probe gibt es zusätzlich:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Probe-AbletonUi.ps1
 ```
 
-Bewege die Maus langsam über Bedienelemente in Ableton. Die Probe zeigt an, welches UI-Automation-Element jeweils unter dem Mauszeiger erkannt wird, zum Beispiel:
-
-- Name
-- ControlType
-- AutomationId
-- Prozess
-- Bounding Rectangle
-- übergeordnete Elemente
-
-Beenden mit `Ctrl+C`.
-
-### 4. Einzelprobe als JSON erzeugen
-
-Maus über ein Ableton-Element bewegen und dann ausführen:
+Einzelnes JSON-Sample:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Probe-AbletonUi.ps1 -Once
 ```
 
-Nur Ableton-Fenster anzeigen:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Probe-AbletonUi.ps1 -OnlyAbleton
-```
-
-### 5. Ergebnis einordnen
-
-Die genaue Auswertung steht in [docs/uia-probe.md](docs/uia-probe.md). Kurz gesagt:
-
-- **Good:** Element und sichtbare Fläche stimmen ungefähr überein.
-- **Coarse:** Das erkannte Rechteck ist zu groß oder zu klein.
-- **Container only:** Es wird nur ein Panel oder Fenster erkannt.
-- **None:** Es wird kein brauchbares Element erkannt.
-
-Erst wenn genügend Elemente als **Good** oder **Coarse** erkannt werden, lohnt sich der Bau des eigentlichen Prototyps.
+Details stehen in [docs/uia-probe.md](docs/uia-probe.md).
 
 ## Ziel des Projekts
 
@@ -89,31 +118,9 @@ Ableton Painter soll später so funktionieren:
 
 Das Projekt ist **kein klassischer Theme-Builder**. Das Schreiben von `.ask`-Theme-Dateien ist nur ein möglicher Fallback für Elemente, die sich eindeutig auf Ableton-Theme-Schlüssel abbilden lassen.
 
-## Wichtige technische Grenzen
-
-Es gibt keine dokumentierte Ableton-API, mit der beliebige native UI-Elemente zur Laufzeit umgefärbt werden können. Darum muss zuerst bewiesen werden, was auf einer echten Live-12-Installation möglich ist:
-
-- Live 12 stellt viele Bedienelemente über native Accessibility-Schnittstellen bereit, aber Abdeckung und Stabilität sind noch unbekannt.
-- UI Automation kann Elemente und Rechtecke identifizieren, verrät aber nicht, mit welchem internen Theme-Schlüssel sie gezeichnet werden.
-- Sofortiges Einfärben einzelner Elemente wird vermutlich ein transparentes Overlay benötigen. Das kann Flächen visuell übermalen, ändert aber nicht Abletons internen Zeichencode.
-- Auf vielen Windows-Tastaturen erreicht `Fn` das Betriebssystem gar nicht. `Fn + Rechtsklick` ist deshalb hardwareabhängig und kann nicht der einzige Shortcut sein.
-
-DLL-Injection, Memory-Patching oder Veränderungen an der Ableton-Programmdatei sind nicht Teil des Standarddesigns.
-
-## Aktueller Projektstatus
-
-- Machbarkeitsgrundlage vorhanden
-- UI-Automation-Probe vorhanden
-- Architekturvorschlag vorhanden
-- Roadmap vorhanden
-- Noch keine installierbare Endanwendung
-- Noch kein Farbwähler
-- Noch kein Overlay-Renderer
-- Noch kein `.ask`-Export
-
 ## Dokumentation
 
-- [Nächste Schritte für die nächste Session](NEXT_STEPS.md)
+- [Nächste Schritte](NEXT_STEPS.md)
 - [Recherche und technische Grenzen](docs/research.md)
 - [Geplante Architektur](docs/architecture.md)
 - [Roadmap](docs/roadmap.md)

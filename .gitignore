@@ -23,3 +23,7 @@ docs/uia-survey.raw.jsonl
 
 # Logs
 *.log
+
+# Generated prototype binaries and packages
+build/
+dist/

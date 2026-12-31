@@ -9,7 +9,7 @@ Tasks:
 - [ ] Verify the exact Ableton Live 12 version/edition on the test machine.
 - [x] Provide a UI Automation probe (`scripts/Probe-AbletonUi.ps1`).
 - [x] Provide click-based diagnostics in the portable prototype.
-- [ ] Collect representative real-world samples from the brother test.
+- [ ] Collect representative real-world samples from external Live 12 testers.
 - [ ] Record whether accessibility settings or screen reader state change the result.
 - [ ] Test with Microsoft Inspect or Accessibility Insights as a second opinion if results are ambiguous.
 - [ ] Inspect real Live 12 `.ask` files and record whether they are plain XML or gzip-wrapped XML.
@@ -54,7 +54,7 @@ Acceptance test:
 - The normal Live right-click behavior still works outside the configured painting chord.
 - The popup appears at the pointer.
 - A selected color appears over the intended control without blocking mouse input.
-- The brother's real Live 12 test confirms whether the rectangles are useful.
+- Real Live 12 tester feedback confirms whether the rectangles are useful.
 
 ## Phase 2 — Persistent overlay painter
 

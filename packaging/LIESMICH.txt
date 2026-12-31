@@ -14,9 +14,9 @@ INSTALLATION
 3. Ableton Live 12 starten und ein Testset öffnen.
 4. AbletonPainter.exe doppelklicken.
 
-Windows kann warnen, weil die Datei nicht signiert ist. Wenn das Paket direkt von
-Dominic kommt, kannst du über "Weitere Informationen" -> "Trotzdem ausführen"
-starten. Sonst die Datei nicht ausführen.
+Windows kann warnen, weil die Datei nicht signiert ist. Wenn das Paket direkt aus
+dem offiziellen GitHub-Release kommt, kannst du über "Weitere Informationen" ->
+"Trotzdem ausführen" starten. Lade die Datei nicht von fremden Mirror-Seiten.
 
 
 NUTZUNG
@@ -62,7 +62,14 @@ Achte besonders darauf:
 FEEDBACK SENDEN
 ---------------
 
-Nach dem Test bitte an Dominic zurückschicken:
+Am besten als öffentliches GitHub-Issue melden:
+
+   https://github.com/Dominic-Hostettler/Ableton-Painter/issues/new
+
+Wenn du kein GitHub-Konto hast, sende die gleichen Informationen an die Person,
+die dir das Testpaket gegeben hat.
+
+Bitte beilegen oder beschreiben:
 
 1. Ein paar Screenshots von gelungenen und schlechten Beispielen
 2. Die Datei:
@@ -79,11 +86,12 @@ Nach dem Test bitte an Dominic zurückschicken:
 Wenn das Programm abstürzt oder eine Fehlermeldung zeigt:
 
 1. Screenshot oder genauen Fehlertext notieren
-2. Diagnose-Datei trotzdem senden
-3. Wenn keine Diagnose-Datei existiert, das einfach genau so an Dominic schreiben
+2. Diagnose-Datei trotzdem mitschicken oder ins Issue hochladen
+3. Wenn keine Diagnose-Datei existiert, einfach genau das melden
 
-Programmfehler werden ebenfalls in dieselbe Diagnose-Datei geschrieben, wenn das noch möglich ist.
-Du brauchst kein GitHub-Konto und musst selbst kein Issue erstellen.
+Programmfehler werden ebenfalls in dieselbe Diagnose-Datei geschrieben, wenn das
+noch möglich ist. GitHub-Issues sind öffentlich; bitte keine privaten oder
+vertraulichen Informationen hochladen.
 
 
 BEKANNTE GRENZEN

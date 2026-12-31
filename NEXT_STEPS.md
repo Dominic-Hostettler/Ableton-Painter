@@ -21,18 +21,18 @@ The package is intentionally not committed as a binary build artifact. Rebuild i
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Build-Package.ps1
 ```
 
-## 1. Brother test
+## 1. External Live 12 test
 
-Send the ZIP directly to the brother. He does not need GitHub, Git, PowerShell knowledge, or a .NET SDK.
+Share the GitHub release with testers. They do not need Git, PowerShell knowledge, or a .NET SDK. A GitHub account is only needed if they want to open an issue themselves.
 
-He should:
+Testers should:
 
-1. Extract the ZIP.
+1. Download and extract the ZIP.
 2. Open Ableton Live 12.
 3. Start `AbletonPainter.exe`.
 4. Use `Alt + right-click` on Live controls.
 5. Test transport, tracks, clips, mixer, browser, devices, and panels.
-6. Send back screenshots and `%LOCALAPPDATA%\AbletonPainter\ableton-painter-probe.jsonl`.
+6. Report screenshots and `%LOCALAPPDATA%\AbletonPainter\ableton-painter-probe.jsonl` through a GitHub issue or send them to the person who shared the package.
 
 The detailed instructions are in `packaging/LIESMICH.txt` and inside the ZIP.
 
@@ -93,4 +93,4 @@ Do not migrate merely for architecture purity; migrate only if the prototype sho
 
 ## Suggested prompt for the next session
 
-> Continue Ableton-Painter. Read NEXT_STEPS.md first. I have the brother's screenshots and ableton-painter-probe.jsonl. Analyze them, create docs/uia-survey.md, decide the feasibility gates, and only then propose the smallest next implementation step.
+> Continue Ableton-Painter. Read NEXT_STEPS.md first. I have external tester screenshots and ableton-painter-probe.jsonl. Analyze them, create docs/uia-survey.md, decide the feasibility gates, and only then propose the smallest next implementation step.

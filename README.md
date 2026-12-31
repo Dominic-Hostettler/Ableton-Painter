@@ -1,6 +1,6 @@
 # Ableton Painter
 
-## Für deinen Bruder: Download, Nutzung und Feedback
+## Download, Nutzung und Feedback
 
 > **Ganz kurz:** Du musst nichts installieren und brauchst kein GitHub-Konto. Lade das ZIP herunter, entpacke es, starte Ableton Live 12 und dann `AbletonPainter.exe`.
 
@@ -25,7 +25,7 @@ Falls der Link nicht funktioniert:
 
 Es gibt keine Installation und Ableton wird nicht verändert.
 
-Falls Windows SmartScreen warnt: Die Datei ist nicht signiert. Wenn das Paket direkt von Dominic oder von diesem Repository kommt, kannst du über **Weitere Informationen → Trotzdem ausführen** starten.
+Falls Windows SmartScreen warnt: Die Datei ist nicht signiert. Wenn das Paket aus diesem Repository stammt, kannst du über **Weitere Informationen → Trotzdem ausführen** starten. Lade die Datei nicht von fremden Mirror-Seiten.
 
 ### 3. Farben testen
 
@@ -43,9 +43,15 @@ Falls `Alt + Rechtsklick` stört, im Hauptfenster eine andere Kombination wähle
 
 `Fn + Rechtsklick` ist bewusst nicht der Standard, weil die Fn-Taste auf vielen Windows-Tastaturen gar nicht an Programme gemeldet wird.
 
-### 4. Feedback und Fehler senden
+### 4. Feedback und Fehler melden
 
-Du brauchst dafür **kein GitHub-Konto**. Schicke Dominic einfach:
+Am besten erstellst du ein öffentliches GitHub-Issue:
+
+**[Feedback oder Fehler melden](https://github.com/Dominic-Hostettler/Ableton-Painter/issues/new)**
+
+Wenn du kein GitHub-Konto hast, sende die gleichen Informationen an die Person, die dir das Testpaket gegeben hat.
+
+Bitte beilegen oder beschreiben:
 
 1. Ein paar Screenshots von guten und schlechten Beispielen
 2. Die Diagnose-Datei:
@@ -65,10 +71,10 @@ Du brauchst dafür **kein GitHub-Konto**. Schicke Dominic einfach:
 Wenn das Programm abstürzt oder eine Fehlermeldung zeigt:
 
 1. Screenshot oder genauen Fehlertext notieren
-2. Diagnose-Datei trotzdem senden
-3. Wenn keine Diagnose-Datei existiert, einfach genau das an Dominic schreiben
+2. Diagnose-Datei trotzdem mitschicken oder ins Issue hochladen
+3. Wenn keine Diagnose-Datei existiert, einfach genau das melden
 
-Fehler aus dem Programm werden ebenfalls in dieselbe Diagnose-Datei geschrieben, wenn das noch möglich ist.
+Fehler aus dem Programm werden ebenfalls in dieselbe Diagnose-Datei geschrieben, wenn das noch möglich ist. GitHub-Issues sind öffentlich; bitte keine privaten oder vertraulichen Informationen hochladen.
 
 ### 5. Bitte diese Bereiche testen
 
@@ -100,7 +106,7 @@ Besonders wichtig ist:
 - Hex-Farbwerte und Alpha
 - click-through-Overlay-Patches über erkannten Elementen
 - Tracking der Elementpositionen zur Laufzeit
-- Diagnose- und Fehler-JSONL für den Bruder-Test
+- Diagnose- und Fehler-JSONL für reale Ableton-Tests
 - portables ZIP ohne Installation
 
 ## Was bewusst noch fehlt
@@ -125,7 +131,7 @@ DLL-Injection, Memory-Patching oder Veränderungen an der Ableton-Programmdatei 
 
 ## Paket selbst bauen
 
-Nur für Entwicklung, nicht für den Bruder-Test nötig. Auf Windows im Repository-Ordner:
+Nur für Entwicklung nötig; Tester müssen nichts selbst bauen. Auf Windows im Repository-Ordner:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Build-Package.ps1

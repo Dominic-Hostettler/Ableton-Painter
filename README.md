@@ -1,43 +1,92 @@
 # Ableton Painter
 
-## Installation und Nutzung
+## Für deinen Bruder: Download, Nutzung und Feedback
 
-> **Stand:** Es gibt jetzt einen portablen Test-Prototyp für Windows. Er ist noch kein fertiges Produkt, aber der Kernablauf ist bereits implementiert: Shortcut + Rechtsklick in Ableton, Farbwähler neben der Maus, Farb-Overlay auf dem erkannten UI-Element.
+> **Ganz kurz:** Du musst nichts installieren und brauchst kein GitHub-Konto. Lade das ZIP herunter, entpacke es, starte Ableton Live 12 und dann `AbletonPainter.exe`.
 
-### Für deinen Bruder ohne GitHub
+### 1. Testpaket herunterladen
 
-Dein Bruder braucht **kein GitHub, kein Git, keine Entwicklungsumgebung und kein .NET-SDK**.
+Direkter Download:
 
-1. Schicke ihm diese Datei, zum Beispiel per USB, WeTransfer, Drive oder E-Mail:
+**[AbletonPainter-Testpaket-v0.2.zip herunterladen](https://github.com/Dominic-Hostettler/Ableton-Painter/releases/download/v0.2/AbletonPainter-Testpaket-v0.2.zip)**
 
-   ```text
-   dist\AbletonPainter-Testpaket-v0.1.zip
-   ```
+Falls der Link nicht funktioniert:
 
-2. Er soll das ZIP auf dem Desktop oder in Dokumente entpacken.
-3. Ableton Live 12 öffnen und ein kleines Testset laden.
-4. `AbletonPainter.exe` doppelklicken.
-5. In Ableton die Maus über ein Element bewegen und **Alt + Rechtsklick** drücken.
-6. Im kleinen Farbmenü eine Farbe oder einen Hex-Wert wählen, Alpha einstellen und **Anwenden** klicken.
-7. Mit **Alle entfernen** können alle Farbpatches sofort entfernt werden.
+1. Öffne die GitHub-Seite von Ableton Painter.
+2. Klicke rechts auf **Releases**.
+3. Öffne das neueste Release.
+4. Klicke unter **Assets** auf `AbletonPainter-Testpaket-v0.2.zip`.
 
-Falls Windows SmartScreen warnt: Die Datei ist nicht signiert. Wenn sie direkt von dir kommt, kann dein Bruder über **Weitere Informationen → Trotzdem ausführen** starten.
+### 2. Entpacken und starten
 
-Die gleiche Anleitung liegt auch als `LIESMICH.txt` im ZIP.
+1. Das ZIP auf dem Desktop oder in Dokumente entpacken.
+2. Ableton Live 12 öffnen und ein kleines Testset laden.
+3. `AbletonPainter.exe` doppelklicken.
 
-### Feedback, das dein Bruder zurückschicken soll
+Es gibt keine Installation und Ableton wird nicht verändert.
 
-Nach dem Test braucht ihr:
+Falls Windows SmartScreen warnt: Die Datei ist nicht signiert. Wenn das Paket direkt von Dominic oder von diesem Repository kommt, kannst du über **Weitere Informationen → Trotzdem ausführen** starten.
 
-1. Screenshots von guten und schlechten Beispielen
+### 3. Farben testen
+
+1. In Ableton Live 12 die Maus über einen Button, Regler, eine Spur oder eine Fläche bewegen.
+2. **Alt + Rechtsklick** drücken.
+3. Neben der Maus öffnet sich ein kleiner Farbwähler.
+4. Farbe oder Hex-Wert wählen, Alpha einstellen, dann **Anwenden** klicken.
+5. Das Element wird als transparente Farbfläche übermalt.
+6. Mit **Alle entfernen** werden alle Farbpatches sofort entfernt.
+
+Falls `Alt + Rechtsklick` stört, im Hauptfenster eine andere Kombination wählen:
+
+- `Ctrl + Shift + Rechtsklick`
+- `Ctrl + Alt + Rechtsklick`
+
+`Fn + Rechtsklick` ist bewusst nicht der Standard, weil die Fn-Taste auf vielen Windows-Tastaturen gar nicht an Programme gemeldet wird.
+
+### 4. Feedback und Fehler senden
+
+Du brauchst dafür **kein GitHub-Konto**. Schicke Dominic einfach:
+
+1. Ein paar Screenshots von guten und schlechten Beispielen
 2. Die Diagnose-Datei:
 
    ```text
    %LOCALAPPDATA%\AbletonPainter\ableton-painter-probe.jsonl
    ```
 
-   Im Hauptfenster kann er dafür **Diagnose öffnen** klicken.
-3. Ableton-Version/Edition, Windows-Version und Bildschirmskalierung
+   Am einfachsten: im Ableton-Painter-Hauptfenster auf **Diagnose öffnen** klicken. Windows öffnet dann den Ordner mit der Datei.
+3. Kurz dazuschreiben:
+   - Ableton-Version und Edition
+   - Windows-Version
+   - Bildschirmskalierung, zum Beispiel 100 %, 125 % oder 150 %
+   - was funktioniert hat
+   - was nicht funktioniert hat
+
+Wenn das Programm abstürzt oder eine Fehlermeldung zeigt:
+
+1. Screenshot oder genauen Fehlertext notieren
+2. Diagnose-Datei trotzdem senden
+3. Wenn keine Diagnose-Datei existiert, einfach genau das an Dominic schreiben
+
+Fehler aus dem Programm werden ebenfalls in dieselbe Diagnose-Datei geschrieben, wenn das noch möglich ist.
+
+### 5. Bitte diese Bereiche testen
+
+- Transportbuttons und Transportanzeige
+- Spurheader
+- Clip Slots und Clips
+- Mixer: Lautstärke, Pan, Sends, Meter
+- Browser-Einträge
+- Device-Knöpfe und -Buttons
+- Hintergrundflächen und Panels
+
+Besonders wichtig ist:
+
+1. Wird das richtige Element erkannt?
+2. Passt das Rechteck ungefähr zur sichtbaren Fläche?
+3. Bleibt die Farbe beim Scrollen, Zoomen oder Fensterbewegen richtig?
+4. Stört die Farbe, weil sie Text oder Icons überdeckt?
+5. Funktioniert Ableton danach normal weiter?
 
 ## Was der Prototyp bereits kann
 
@@ -51,7 +100,7 @@ Nach dem Test braucht ihr:
 - Hex-Farbwerte und Alpha
 - click-through-Overlay-Patches über erkannten Elementen
 - Tracking der Elementpositionen zur Laufzeit
-- Diagnose-JSONL für den Bruder-Test
+- Diagnose- und Fehler-JSONL für den Bruder-Test
 - portables ZIP ohne Installation
 
 ## Was bewusst noch fehlt
@@ -70,14 +119,13 @@ Es gibt keine dokumentierte Ableton-API, mit der beliebige native UI-Elemente zu
 - UI Automation kann Elemente und Rechtecke identifizieren, verrät aber nicht den internen Theme-Schlüssel.
 - Das Overlay kann Flächen visuell tönen, ändert aber nicht Abletons eigentliche Darstellung.
 - Große Hintergrundflächen können zu viel überdecken, wenn sie als ganzes Fenster oder Panel erkannt werden.
-- Auf vielen Windows-Tastaturen erreicht `Fn` das Betriebssystem gar nicht. `Fn + Rechtsklick` ist deshalb hardwareabhängig und nicht der Standard.
 - Der Rechtsklick wird nur bei der gewählten Shortcut-Kombination für den Farbwähler konsumiert; normale Rechtsklicks bleiben unverändert.
 
 DLL-Injection, Memory-Patching oder Veränderungen an der Ableton-Programmdatei sind nicht Teil des Designs.
 
 ## Paket selbst bauen
 
-Auf Windows im Repository-Ordner:
+Nur für Entwicklung, nicht für den Bruder-Test nötig. Auf Windows im Repository-Ordner:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Build-Package.ps1
@@ -87,7 +135,7 @@ Das Skript kompiliert `src\AbletonPainter.Prototype\Program.cs` mit dem auf Wind
 
 ```text
 build\prototype\AbletonPainter.exe
-dist\AbletonPainter-Testpaket-v0.1.zip
+dist\AbletonPainter-Testpaket-v0.2.zip
 ```
 
 ## Zusätzliche UI-Automation-Probe

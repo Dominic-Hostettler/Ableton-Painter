@@ -29,7 +29,44 @@ namespace AbletonPainterPrototype
 
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            Application.ThreadException += delegate(object sender, System.Threading.ThreadExceptionEventArgs e)
+            {
+                DiagnosticLog.AppendError("ui-thread", e.Exception);
+            };
+            AppDomain.CurrentDomain.UnhandledException += delegate(object sender, UnhandledExceptionEventArgs e)
+            {
+                DiagnosticLog.AppendError("app-domain", e.ExceptionObject as Exception);
+            };
             Application.Run(new MainForm(testMode));
+        }
+    }
+
+    internal static class DiagnosticLog
+    {
+        public static string GetFilePath()
+        {
+            string directory = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AbletonPainter");
+            Directory.CreateDirectory(directory);
+            return System.IO.Path.Combine(directory, "ableton-painter-probe.jsonl");
+        }
+
+        public static void AppendError(string source, Exception exception)
+        {
+            try
+            {
+                Dictionary<string, object> record = new Dictionary<string, object>();
+                record["type"] = "error";
+                record["timestamp"] = DateTimeOffset.UtcNow.ToString("o");
+                record["source"] = source;
+                record["errorType"] = exception == null ? "unknown" : exception.GetType().FullName;
+                record["message"] = exception == null ? "Unknown error" : exception.Message;
+
+                JavaScriptSerializer serializer = new JavaScriptSerializer();
+                File.AppendAllText(GetFilePath(), serializer.Serialize(record) + Environment.NewLine);
+            }
+            catch
+            {
+            }
         }
     }
 
@@ -141,8 +178,9 @@ namespace AbletonPainterPrototype
                     }
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                _form.LogError("mouse-hook", ex);
             }
 
             return NativeMethods.CallNextHookEx(_hookId, nCode, wParam, lParam);
@@ -599,9 +637,7 @@ namespace AbletonPainterPrototype
         public MainForm(bool testMode)
         {
             _testMode = testMode;
-            string diagnosticDirectory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AbletonPainter");
-            Directory.CreateDirectory(diagnosticDirectory);
-            _diagnosticPath = Path.Combine(diagnosticDirectory, "ableton-painter-probe.jsonl");
+            _diagnosticPath = DiagnosticLog.GetFilePath();
             InitializeUi();
             _trackingTimer.Interval = 100;
             _trackingTimer.Tick += delegate { UpdatePatches(); };
@@ -624,6 +660,11 @@ namespace AbletonPainterPrototype
             }
 
             return alt;
+        }
+
+        public void LogError(string source, Exception exception)
+        {
+            DiagnosticLog.AppendError(source, exception);
         }
 
         public bool AcceptsPaintClickAt(int x, int y)
@@ -677,6 +718,7 @@ namespace AbletonPainterPrototype
             }
             catch (Exception ex)
             {
+                LogError("startup", ex);
                 SetStatus(ex.Message);
             }
         }
@@ -963,6 +1005,7 @@ namespace AbletonPainterPrototype
             }
             catch (Exception ex)
             {
+                LogError("open-diagnostics", ex);
                 SetStatus("Diagnose konnte nicht geöffnet werden: " + ex.Message);
             }
         }

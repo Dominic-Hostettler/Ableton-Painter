@@ -7,7 +7,7 @@ The first portable prototype now exists. Do not rebuild architecture or add broa
 The shareable test package is generated at:
 
 ```text
-dist\AbletonPainter-Testpaket-v0.1.zip
+dist\AbletonPainter-Testpaket-v0.2.zip
 ```
 
 It contains:

@@ -1,4 +1,4 @@
-ABLETON PAINTER - TEST-PROTOTYP 0.1
+ABLETON PAINTER - TEST-PROTOTYP 0.2
 ===================================
 
 Wichtig: Das ist ein früher Machbarkeits-Prototyp, noch kein fertiges Produkt.
@@ -75,6 +75,15 @@ Nach dem Test bitte an Dominic zurückschicken:
    - Windows-Version
    - Bildschirmskalierung (z. B. 100 % / 125 % / 150 %)
    - welche Bereiche gut oder schlecht funktionierten
+
+Wenn das Programm abstürzt oder eine Fehlermeldung zeigt:
+
+1. Screenshot oder genauen Fehlertext notieren
+2. Diagnose-Datei trotzdem senden
+3. Wenn keine Diagnose-Datei existiert, das einfach genau so an Dominic schreiben
+
+Programmfehler werden ebenfalls in dieselbe Diagnose-Datei geschrieben, wenn das noch möglich ist.
+Du brauchst kein GitHub-Konto und musst selbst kein Issue erstellen.
 
 
 BEKANNTE GRENZEN

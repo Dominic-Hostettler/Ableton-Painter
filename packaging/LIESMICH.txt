@@ -14,9 +14,9 @@ INSTALLATION
 3. Ableton Live 12 starten und ein Testset öffnen.
 4. AbletonPainter.exe doppelklicken.
 
-Windows kann warnen, weil die Datei nicht signiert ist. Wenn das Paket direkt aus
-dem offiziellen GitHub-Release kommt, kannst du über "Weitere Informationen" ->
-"Trotzdem ausführen" starten. Lade die Datei nicht von fremden Mirror-Seiten.
+Die Datei ist nicht signiert. Falls Windows SmartScreen warnt, kannst du über
+"Weitere Informationen" -> "Trotzdem ausführen" starten. Lade die Datei nicht
+von fremden Mirror-Seiten.
 
 
 NUTZUNG

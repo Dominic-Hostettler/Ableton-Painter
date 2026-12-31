@@ -25,7 +25,7 @@ Falls der Link nicht funktioniert:
 
 Es gibt keine Installation und Ableton wird nicht verändert.
 
-Falls Windows SmartScreen warnt: Die Datei ist nicht signiert. Wenn das Paket aus diesem Repository stammt, kannst du über **Weitere Informationen → Trotzdem ausführen** starten. Lade die Datei nicht von fremden Mirror-Seiten.
+Die Datei ist nicht signiert. Falls Windows SmartScreen warnt, kannst du über **Weitere Informationen → Trotzdem ausführen** starten. Lade die Datei nicht von fremden Mirror-Seiten.
 
 ### 3. Farben testen
 
